@@ -1,0 +1,190 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * RESCA design system — "Kinetic Athletic POS"
+ * Ink / paper base, orange brand for restaurant, cool cyan accent for retail.
+ * All colors are oklch semantic tokens. Never hardcode colors in components.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --font-display: var(--font-family-display);
+  --font-body: var(--font-family-body);
+  --font-sans: var(--font-family-body);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  /* RESCA specific */
+  --color-ink: var(--ink);
+  --color-ink2: var(--ink2);
+  --color-paper: var(--paper);
+  --color-paper2: var(--paper2);
+  --color-brand: var(--brand);
+  --color-brand2: var(--brand2);
+  --color-success: var(--success);
+  --color-warn: var(--warn);
+  --color-info: var(--info);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --shadow-panel: 0 1px 0 0 oklch(0 0 0 / 4%), 0 8px 24px -18px oklch(0 0 0 / 45%);
+  --shadow-lift: 0 12px 34px -20px oklch(0 0 0 / 55%);
+}
+
+:root {
+  --radius: 0.75rem;
+  --font-family-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-family-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --ink: oklch(0.19 0.008 85);
+  --ink2: oklch(0.245 0.009 82);
+  --paper: oklch(0.955 0.012 95);
+  --paper2: oklch(0.918 0.019 92);
+
+  /* brand defaults to warm (restaurant) */
+  --brand: oklch(0.665 0.235 38);
+  --brand2: oklch(0.735 0.185 48);
+  --success: oklch(0.53 0.125 148);
+  --warn: oklch(0.58 0.14 60);
+  --info: oklch(0.63 0.13 235);
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper2);
+  --card-foreground: var(--ink);
+  --popover: oklch(0.985 0.008 95);
+  --popover-foreground: var(--ink);
+  --primary: var(--brand);
+  --primary-foreground: var(--paper);
+  --secondary: var(--paper2);
+  --secondary-foreground: var(--ink);
+  --muted: var(--paper2);
+  --muted-foreground: oklch(0.5 0.012 85);
+  --accent: var(--paper2);
+  --accent-foreground: var(--ink);
+  --destructive: oklch(0.55 0.21 27);
+  --destructive-foreground: var(--paper);
+  --border: oklch(0.86 0.014 90);
+  --input: oklch(0.86 0.014 90);
+  --ring: var(--brand);
+
+  --chart-1: var(--brand);
+  --chart-2: var(--brand2);
+  --chart-3: oklch(0.53 0.125 148);
+  --chart-4: oklch(0.63 0.13 235);
+  --chart-5: oklch(0.45 0.02 85);
+
+  --sidebar: oklch(0.19 0.008 85);
+  --sidebar-foreground: oklch(0.955 0.012 95);
+  --sidebar-primary: var(--brand);
+  --sidebar-primary-foreground: oklch(0.955 0.012 95);
+  --sidebar-accent: oklch(0.245 0.009 82);
+  --sidebar-accent-foreground: oklch(0.955 0.012 95);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: var(--brand);
+}
+
+/* Cool accent for retail-only businesses */
+[data-accent="cool"] {
+  --brand: oklch(0.62 0.13 232);
+  --brand2: oklch(0.7 0.115 218);
+}
+
+.dark {
+  --background: var(--ink);
+  --foreground: var(--paper);
+  --card: var(--ink2);
+  --card-foreground: var(--paper);
+  --popover: var(--ink2);
+  --popover-foreground: var(--paper);
+  --primary: var(--brand);
+  --primary-foreground: oklch(0.98 0.01 95);
+  --secondary: var(--ink2);
+  --secondary-foreground: var(--paper);
+  --muted: var(--ink2);
+  --muted-foreground: oklch(0.72 0.01 90);
+  --accent: var(--ink2);
+  --accent-foreground: var(--paper);
+  --destructive: oklch(0.62 0.19 25);
+  --destructive-foreground: oklch(0.98 0.01 95);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: var(--brand);
+  --success: oklch(0.68 0.13 150);
+  --warn: oklch(0.74 0.14 70);
+}
+
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility panel {
+  background-color: var(--color-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+  outline: 1px solid var(--color-border);
+  outline-offset: -1px;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-family-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-family-display);
+    letter-spacing: -0.015em;
+  }
+}
