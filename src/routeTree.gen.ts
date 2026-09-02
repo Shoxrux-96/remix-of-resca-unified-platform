@@ -16,6 +16,7 @@ import { Route as AnalyticsSalesRouteImport } from './routes/analytics.sales'
 import { Route as CrmCustomersRouteImport } from './routes/crm.customers'
 import { Route as FinanceTransactionsRouteImport } from './routes/finance.transactions'
 import { Route as InventoryStockRouteImport } from './routes/inventory.stock'
+import { Route as PosReturnsRouteImport } from './routes/pos_.returns'
 import { Route as RestaurantKitchenRouteImport } from './routes/restaurant.kitchen'
 import { Route as RestaurantMenuRouteImport } from './routes/restaurant.menu'
 import { Route as RestaurantTablesRouteImport } from './routes/restaurant.tables'
@@ -57,6 +58,11 @@ const FinanceTransactionsRoute = FinanceTransactionsRouteImport.update({
 const InventoryStockRoute = InventoryStockRouteImport.update({
   id: '/inventory/stock',
   path: '/inventory/stock',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PosReturnsRoute = PosReturnsRouteImport.update({
+  id: '/pos_/returns',
+  path: '/pos/returns',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RestaurantKitchenRoute = RestaurantKitchenRouteImport.update({
@@ -103,6 +109,7 @@ export interface FileRoutesByFullPath {
   '/crm/customers': typeof CrmCustomersRoute
   '/finance/transactions': typeof FinanceTransactionsRoute
   '/inventory/stock': typeof InventoryStockRoute
+  '/pos/returns': typeof PosReturnsRoute
   '/restaurant/kitchen': typeof RestaurantKitchenRoute
   '/restaurant/menu': typeof RestaurantMenuRoute
   '/restaurant/tables': typeof RestaurantTablesRoute
@@ -119,6 +126,7 @@ export interface FileRoutesByTo {
   '/crm/customers': typeof CrmCustomersRoute
   '/finance/transactions': typeof FinanceTransactionsRoute
   '/inventory/stock': typeof InventoryStockRoute
+  '/pos/returns': typeof PosReturnsRoute
   '/restaurant/kitchen': typeof RestaurantKitchenRoute
   '/restaurant/menu': typeof RestaurantMenuRoute
   '/restaurant/tables': typeof RestaurantTablesRoute
@@ -136,6 +144,7 @@ export interface FileRoutesById {
   '/crm/customers': typeof CrmCustomersRoute
   '/finance/transactions': typeof FinanceTransactionsRoute
   '/inventory/stock': typeof InventoryStockRoute
+  '/pos_/returns': typeof PosReturnsRoute
   '/restaurant/kitchen': typeof RestaurantKitchenRoute
   '/restaurant/menu': typeof RestaurantMenuRoute
   '/restaurant/tables': typeof RestaurantTablesRoute
@@ -154,6 +163,7 @@ export interface FileRouteTypes {
     | '/crm/customers'
     | '/finance/transactions'
     | '/inventory/stock'
+    | '/pos/returns'
     | '/restaurant/kitchen'
     | '/restaurant/menu'
     | '/restaurant/tables'
@@ -170,6 +180,7 @@ export interface FileRouteTypes {
     | '/crm/customers'
     | '/finance/transactions'
     | '/inventory/stock'
+    | '/pos/returns'
     | '/restaurant/kitchen'
     | '/restaurant/menu'
     | '/restaurant/tables'
@@ -186,6 +197,7 @@ export interface FileRouteTypes {
     | '/crm/customers'
     | '/finance/transactions'
     | '/inventory/stock'
+    | '/pos_/returns'
     | '/restaurant/kitchen'
     | '/restaurant/menu'
     | '/restaurant/tables'
@@ -203,6 +215,7 @@ export interface RootRouteChildren {
   CrmCustomersRoute: typeof CrmCustomersRoute
   FinanceTransactionsRoute: typeof FinanceTransactionsRoute
   InventoryStockRoute: typeof InventoryStockRoute
+  PosReturnsRoute: typeof PosReturnsRoute
   RestaurantKitchenRoute: typeof RestaurantKitchenRoute
   RestaurantMenuRoute: typeof RestaurantMenuRoute
   RestaurantTablesRoute: typeof RestaurantTablesRoute
@@ -261,6 +274,13 @@ declare module '@tanstack/react-router' {
       path: '/inventory/stock'
       fullPath: '/inventory/stock'
       preLoaderRoute: typeof InventoryStockRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pos_/returns': {
+      id: '/pos_/returns'
+      path: '/pos/returns'
+      fullPath: '/pos/returns'
+      preLoaderRoute: typeof PosReturnsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/restaurant/kitchen': {
@@ -323,6 +343,7 @@ const rootRouteChildren: RootRouteChildren = {
   CrmCustomersRoute: CrmCustomersRoute,
   FinanceTransactionsRoute: FinanceTransactionsRoute,
   InventoryStockRoute: InventoryStockRoute,
+  PosReturnsRoute: PosReturnsRoute,
   RestaurantKitchenRoute: RestaurantKitchenRoute,
   RestaurantMenuRoute: RestaurantMenuRoute,
   RestaurantTablesRoute: RestaurantTablesRoute,
