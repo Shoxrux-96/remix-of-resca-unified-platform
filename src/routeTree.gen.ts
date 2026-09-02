@@ -15,6 +15,7 @@ import { Route as ProductsRouteImport } from './routes/products'
 import { Route as AnalyticsSalesRouteImport } from './routes/analytics.sales'
 import { Route as CrmCustomersRouteImport } from './routes/crm.customers'
 import { Route as FinanceTransactionsRouteImport } from './routes/finance.transactions'
+import { Route as InventoryPurchasesRouteImport } from './routes/inventory.purchases'
 import { Route as InventoryStockRouteImport } from './routes/inventory.stock'
 import { Route as PosReturnsRouteImport } from './routes/pos_.returns'
 import { Route as PosShiftsRouteImport } from './routes/pos_.shifts'
@@ -54,6 +55,11 @@ const CrmCustomersRoute = CrmCustomersRouteImport.update({
 const FinanceTransactionsRoute = FinanceTransactionsRouteImport.update({
   id: '/finance/transactions',
   path: '/finance/transactions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InventoryPurchasesRoute = InventoryPurchasesRouteImport.update({
+  id: '/inventory/purchases',
+  path: '/inventory/purchases',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InventoryStockRoute = InventoryStockRouteImport.update({
@@ -114,6 +120,7 @@ export interface FileRoutesByFullPath {
   '/analytics/sales': typeof AnalyticsSalesRoute
   '/crm/customers': typeof CrmCustomersRoute
   '/finance/transactions': typeof FinanceTransactionsRoute
+  '/inventory/purchases': typeof InventoryPurchasesRoute
   '/inventory/stock': typeof InventoryStockRoute
   '/pos/returns': typeof PosReturnsRoute
   '/pos/shifts': typeof PosShiftsRoute
@@ -132,6 +139,7 @@ export interface FileRoutesByTo {
   '/analytics/sales': typeof AnalyticsSalesRoute
   '/crm/customers': typeof CrmCustomersRoute
   '/finance/transactions': typeof FinanceTransactionsRoute
+  '/inventory/purchases': typeof InventoryPurchasesRoute
   '/inventory/stock': typeof InventoryStockRoute
   '/pos/returns': typeof PosReturnsRoute
   '/pos/shifts': typeof PosShiftsRoute
@@ -151,6 +159,7 @@ export interface FileRoutesById {
   '/analytics/sales': typeof AnalyticsSalesRoute
   '/crm/customers': typeof CrmCustomersRoute
   '/finance/transactions': typeof FinanceTransactionsRoute
+  '/inventory/purchases': typeof InventoryPurchasesRoute
   '/inventory/stock': typeof InventoryStockRoute
   '/pos_/returns': typeof PosReturnsRoute
   '/pos_/shifts': typeof PosShiftsRoute
@@ -171,6 +180,7 @@ export interface FileRouteTypes {
     | '/analytics/sales'
     | '/crm/customers'
     | '/finance/transactions'
+    | '/inventory/purchases'
     | '/inventory/stock'
     | '/pos/returns'
     | '/pos/shifts'
@@ -189,6 +199,7 @@ export interface FileRouteTypes {
     | '/analytics/sales'
     | '/crm/customers'
     | '/finance/transactions'
+    | '/inventory/purchases'
     | '/inventory/stock'
     | '/pos/returns'
     | '/pos/shifts'
@@ -207,6 +218,7 @@ export interface FileRouteTypes {
     | '/analytics/sales'
     | '/crm/customers'
     | '/finance/transactions'
+    | '/inventory/purchases'
     | '/inventory/stock'
     | '/pos_/returns'
     | '/pos_/shifts'
@@ -226,6 +238,7 @@ export interface RootRouteChildren {
   AnalyticsSalesRoute: typeof AnalyticsSalesRoute
   CrmCustomersRoute: typeof CrmCustomersRoute
   FinanceTransactionsRoute: typeof FinanceTransactionsRoute
+  InventoryPurchasesRoute: typeof InventoryPurchasesRoute
   InventoryStockRoute: typeof InventoryStockRoute
   PosReturnsRoute: typeof PosReturnsRoute
   PosShiftsRoute: typeof PosShiftsRoute
@@ -280,6 +293,13 @@ declare module '@tanstack/react-router' {
       path: '/finance/transactions'
       fullPath: '/finance/transactions'
       preLoaderRoute: typeof FinanceTransactionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inventory/purchases': {
+      id: '/inventory/purchases'
+      path: '/inventory/purchases'
+      fullPath: '/inventory/purchases'
+      preLoaderRoute: typeof InventoryPurchasesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/inventory/stock': {
@@ -362,6 +382,7 @@ const rootRouteChildren: RootRouteChildren = {
   AnalyticsSalesRoute: AnalyticsSalesRoute,
   CrmCustomersRoute: CrmCustomersRoute,
   FinanceTransactionsRoute: FinanceTransactionsRoute,
+  InventoryPurchasesRoute: InventoryPurchasesRoute,
   InventoryStockRoute: InventoryStockRoute,
   PosReturnsRoute: PosReturnsRoute,
   PosShiftsRoute: PosShiftsRoute,
