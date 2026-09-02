@@ -15,7 +15,10 @@ import { Route as ProductsRouteImport } from './routes/products'
 import { Route as AnalyticsSalesRouteImport } from './routes/analytics.sales'
 import { Route as CrmCustomersRouteImport } from './routes/crm.customers'
 import { Route as FinanceTransactionsRouteImport } from './routes/finance.transactions'
+import { Route as InventoryPurchasesRouteImport } from './routes/inventory.purchases'
 import { Route as InventoryStockRouteImport } from './routes/inventory.stock'
+import { Route as PosReturnsRouteImport } from './routes/pos_.returns'
+import { Route as PosShiftsRouteImport } from './routes/pos_.shifts'
 import { Route as RestaurantKitchenRouteImport } from './routes/restaurant.kitchen'
 import { Route as RestaurantMenuRouteImport } from './routes/restaurant.menu'
 import { Route as RestaurantTablesRouteImport } from './routes/restaurant.tables'
@@ -54,9 +57,24 @@ const FinanceTransactionsRoute = FinanceTransactionsRouteImport.update({
   path: '/finance/transactions',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InventoryPurchasesRoute = InventoryPurchasesRouteImport.update({
+  id: '/inventory/purchases',
+  path: '/inventory/purchases',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const InventoryStockRoute = InventoryStockRouteImport.update({
   id: '/inventory/stock',
   path: '/inventory/stock',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PosReturnsRoute = PosReturnsRouteImport.update({
+  id: '/pos_/returns',
+  path: '/pos/returns',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PosShiftsRoute = PosShiftsRouteImport.update({
+  id: '/pos_/shifts',
+  path: '/pos/shifts',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RestaurantKitchenRoute = RestaurantKitchenRouteImport.update({
@@ -102,7 +120,10 @@ export interface FileRoutesByFullPath {
   '/analytics/sales': typeof AnalyticsSalesRoute
   '/crm/customers': typeof CrmCustomersRoute
   '/finance/transactions': typeof FinanceTransactionsRoute
+  '/inventory/purchases': typeof InventoryPurchasesRoute
   '/inventory/stock': typeof InventoryStockRoute
+  '/pos/returns': typeof PosReturnsRoute
+  '/pos/shifts': typeof PosShiftsRoute
   '/restaurant/kitchen': typeof RestaurantKitchenRoute
   '/restaurant/menu': typeof RestaurantMenuRoute
   '/restaurant/tables': typeof RestaurantTablesRoute
@@ -118,7 +139,10 @@ export interface FileRoutesByTo {
   '/analytics/sales': typeof AnalyticsSalesRoute
   '/crm/customers': typeof CrmCustomersRoute
   '/finance/transactions': typeof FinanceTransactionsRoute
+  '/inventory/purchases': typeof InventoryPurchasesRoute
   '/inventory/stock': typeof InventoryStockRoute
+  '/pos/returns': typeof PosReturnsRoute
+  '/pos/shifts': typeof PosShiftsRoute
   '/restaurant/kitchen': typeof RestaurantKitchenRoute
   '/restaurant/menu': typeof RestaurantMenuRoute
   '/restaurant/tables': typeof RestaurantTablesRoute
@@ -135,7 +159,10 @@ export interface FileRoutesById {
   '/analytics/sales': typeof AnalyticsSalesRoute
   '/crm/customers': typeof CrmCustomersRoute
   '/finance/transactions': typeof FinanceTransactionsRoute
+  '/inventory/purchases': typeof InventoryPurchasesRoute
   '/inventory/stock': typeof InventoryStockRoute
+  '/pos_/returns': typeof PosReturnsRoute
+  '/pos_/shifts': typeof PosShiftsRoute
   '/restaurant/kitchen': typeof RestaurantKitchenRoute
   '/restaurant/menu': typeof RestaurantMenuRoute
   '/restaurant/tables': typeof RestaurantTablesRoute
@@ -153,7 +180,10 @@ export interface FileRouteTypes {
     | '/analytics/sales'
     | '/crm/customers'
     | '/finance/transactions'
+    | '/inventory/purchases'
     | '/inventory/stock'
+    | '/pos/returns'
+    | '/pos/shifts'
     | '/restaurant/kitchen'
     | '/restaurant/menu'
     | '/restaurant/tables'
@@ -169,7 +199,10 @@ export interface FileRouteTypes {
     | '/analytics/sales'
     | '/crm/customers'
     | '/finance/transactions'
+    | '/inventory/purchases'
     | '/inventory/stock'
+    | '/pos/returns'
+    | '/pos/shifts'
     | '/restaurant/kitchen'
     | '/restaurant/menu'
     | '/restaurant/tables'
@@ -185,7 +218,10 @@ export interface FileRouteTypes {
     | '/analytics/sales'
     | '/crm/customers'
     | '/finance/transactions'
+    | '/inventory/purchases'
     | '/inventory/stock'
+    | '/pos_/returns'
+    | '/pos_/shifts'
     | '/restaurant/kitchen'
     | '/restaurant/menu'
     | '/restaurant/tables'
@@ -202,7 +238,10 @@ export interface RootRouteChildren {
   AnalyticsSalesRoute: typeof AnalyticsSalesRoute
   CrmCustomersRoute: typeof CrmCustomersRoute
   FinanceTransactionsRoute: typeof FinanceTransactionsRoute
+  InventoryPurchasesRoute: typeof InventoryPurchasesRoute
   InventoryStockRoute: typeof InventoryStockRoute
+  PosReturnsRoute: typeof PosReturnsRoute
+  PosShiftsRoute: typeof PosShiftsRoute
   RestaurantKitchenRoute: typeof RestaurantKitchenRoute
   RestaurantMenuRoute: typeof RestaurantMenuRoute
   RestaurantTablesRoute: typeof RestaurantTablesRoute
@@ -256,11 +295,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FinanceTransactionsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/inventory/purchases': {
+      id: '/inventory/purchases'
+      path: '/inventory/purchases'
+      fullPath: '/inventory/purchases'
+      preLoaderRoute: typeof InventoryPurchasesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/inventory/stock': {
       id: '/inventory/stock'
       path: '/inventory/stock'
       fullPath: '/inventory/stock'
       preLoaderRoute: typeof InventoryStockRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pos_/returns': {
+      id: '/pos_/returns'
+      path: '/pos/returns'
+      fullPath: '/pos/returns'
+      preLoaderRoute: typeof PosReturnsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pos_/shifts': {
+      id: '/pos_/shifts'
+      path: '/pos/shifts'
+      fullPath: '/pos/shifts'
+      preLoaderRoute: typeof PosShiftsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/restaurant/kitchen': {
@@ -322,7 +382,10 @@ const rootRouteChildren: RootRouteChildren = {
   AnalyticsSalesRoute: AnalyticsSalesRoute,
   CrmCustomersRoute: CrmCustomersRoute,
   FinanceTransactionsRoute: FinanceTransactionsRoute,
+  InventoryPurchasesRoute: InventoryPurchasesRoute,
   InventoryStockRoute: InventoryStockRoute,
+  PosReturnsRoute: PosReturnsRoute,
+  PosShiftsRoute: PosShiftsRoute,
   RestaurantKitchenRoute: RestaurantKitchenRoute,
   RestaurantMenuRoute: RestaurantMenuRoute,
   RestaurantTablesRoute: RestaurantTablesRoute,

@@ -20,6 +20,9 @@ import {
   ChefHat,
   Table2,
   Layers,
+  Undo2,
+  Clock,
+  Truck,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useApp, BRANCHES } from "@/lib/business";
@@ -44,6 +47,8 @@ function useNav(): NavGroup[] {
       items: [
         { to: "/", label: t("nav.dashboard"), icon: LayoutDashboard },
         { to: "/pos", label: t("nav.pos"), icon: ScanLine },
+        { to: "/pos/returns", label: "Qaytarish", icon: Undo2 },
+        { to: "/pos/shifts", label: "Smenalar", icon: Clock },
       ],
     },
     {
@@ -51,6 +56,7 @@ function useNav(): NavGroup[] {
       items: [
         { to: "/products", label: t("nav.products"), icon: Package },
         { to: "/inventory/stock", label: t("nav.stock"), icon: Boxes },
+        { to: "/inventory/purchases", label: "Kirim", icon: Truck },
       ],
     },
   ];
