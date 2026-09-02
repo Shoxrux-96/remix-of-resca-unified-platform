@@ -17,6 +17,7 @@ import { Route as CrmCustomersRouteImport } from './routes/crm.customers'
 import { Route as FinanceTransactionsRouteImport } from './routes/finance.transactions'
 import { Route as InventoryStockRouteImport } from './routes/inventory.stock'
 import { Route as PosReturnsRouteImport } from './routes/pos_.returns'
+import { Route as PosShiftsRouteImport } from './routes/pos_.shifts'
 import { Route as RestaurantKitchenRouteImport } from './routes/restaurant.kitchen'
 import { Route as RestaurantMenuRouteImport } from './routes/restaurant.menu'
 import { Route as RestaurantTablesRouteImport } from './routes/restaurant.tables'
@@ -65,6 +66,11 @@ const PosReturnsRoute = PosReturnsRouteImport.update({
   path: '/pos/returns',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PosShiftsRoute = PosShiftsRouteImport.update({
+  id: '/pos_/shifts',
+  path: '/pos/shifts',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RestaurantKitchenRoute = RestaurantKitchenRouteImport.update({
   id: '/restaurant/kitchen',
   path: '/restaurant/kitchen',
@@ -110,6 +116,7 @@ export interface FileRoutesByFullPath {
   '/finance/transactions': typeof FinanceTransactionsRoute
   '/inventory/stock': typeof InventoryStockRoute
   '/pos/returns': typeof PosReturnsRoute
+  '/pos/shifts': typeof PosShiftsRoute
   '/restaurant/kitchen': typeof RestaurantKitchenRoute
   '/restaurant/menu': typeof RestaurantMenuRoute
   '/restaurant/tables': typeof RestaurantTablesRoute
@@ -127,6 +134,7 @@ export interface FileRoutesByTo {
   '/finance/transactions': typeof FinanceTransactionsRoute
   '/inventory/stock': typeof InventoryStockRoute
   '/pos/returns': typeof PosReturnsRoute
+  '/pos/shifts': typeof PosShiftsRoute
   '/restaurant/kitchen': typeof RestaurantKitchenRoute
   '/restaurant/menu': typeof RestaurantMenuRoute
   '/restaurant/tables': typeof RestaurantTablesRoute
@@ -145,6 +153,7 @@ export interface FileRoutesById {
   '/finance/transactions': typeof FinanceTransactionsRoute
   '/inventory/stock': typeof InventoryStockRoute
   '/pos_/returns': typeof PosReturnsRoute
+  '/pos_/shifts': typeof PosShiftsRoute
   '/restaurant/kitchen': typeof RestaurantKitchenRoute
   '/restaurant/menu': typeof RestaurantMenuRoute
   '/restaurant/tables': typeof RestaurantTablesRoute
@@ -164,6 +173,7 @@ export interface FileRouteTypes {
     | '/finance/transactions'
     | '/inventory/stock'
     | '/pos/returns'
+    | '/pos/shifts'
     | '/restaurant/kitchen'
     | '/restaurant/menu'
     | '/restaurant/tables'
@@ -181,6 +191,7 @@ export interface FileRouteTypes {
     | '/finance/transactions'
     | '/inventory/stock'
     | '/pos/returns'
+    | '/pos/shifts'
     | '/restaurant/kitchen'
     | '/restaurant/menu'
     | '/restaurant/tables'
@@ -198,6 +209,7 @@ export interface FileRouteTypes {
     | '/finance/transactions'
     | '/inventory/stock'
     | '/pos_/returns'
+    | '/pos_/shifts'
     | '/restaurant/kitchen'
     | '/restaurant/menu'
     | '/restaurant/tables'
@@ -216,6 +228,7 @@ export interface RootRouteChildren {
   FinanceTransactionsRoute: typeof FinanceTransactionsRoute
   InventoryStockRoute: typeof InventoryStockRoute
   PosReturnsRoute: typeof PosReturnsRoute
+  PosShiftsRoute: typeof PosShiftsRoute
   RestaurantKitchenRoute: typeof RestaurantKitchenRoute
   RestaurantMenuRoute: typeof RestaurantMenuRoute
   RestaurantTablesRoute: typeof RestaurantTablesRoute
@@ -283,6 +296,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PosReturnsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pos_/shifts': {
+      id: '/pos_/shifts'
+      path: '/pos/shifts'
+      fullPath: '/pos/shifts'
+      preLoaderRoute: typeof PosShiftsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/restaurant/kitchen': {
       id: '/restaurant/kitchen'
       path: '/restaurant/kitchen'
@@ -344,6 +364,7 @@ const rootRouteChildren: RootRouteChildren = {
   FinanceTransactionsRoute: FinanceTransactionsRoute,
   InventoryStockRoute: InventoryStockRoute,
   PosReturnsRoute: PosReturnsRoute,
+  PosShiftsRoute: PosShiftsRoute,
   RestaurantKitchenRoute: RestaurantKitchenRoute,
   RestaurantMenuRoute: RestaurantMenuRoute,
   RestaurantTablesRoute: RestaurantTablesRoute,
