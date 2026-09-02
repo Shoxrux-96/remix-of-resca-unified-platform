@@ -23,6 +23,9 @@ import {
   Undo2,
   Clock,
   Truck,
+  Handshake,
+  BadgePercent,
+  IdCard,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useApp, BRANCHES } from "@/lib/business";
@@ -57,6 +60,7 @@ function useNav(): NavGroup[] {
         { to: "/products", label: t("nav.products"), icon: Package },
         { to: "/inventory/stock", label: t("nav.stock"), icon: Boxes },
         { to: "/inventory/purchases", label: "Kirim", icon: Truck },
+        { to: "/inventory/suppliers", label: "Ta'minotchilar", icon: Handshake },
       ],
     },
   ];
@@ -87,6 +91,8 @@ function useNav(): NavGroup[] {
     title: "Biznes",
     items: [
       { to: "/crm/customers", label: t("nav.customers"), icon: Users },
+      { to: "/crm/loyalty", label: "Sodiqlik", icon: BadgePercent },
+      { to: "/hr/staff", label: "Xodimlar", icon: IdCard },
       { to: "/finance/transactions", label: t("nav.finance"), icon: Wallet },
       { to: "/analytics/sales", label: t("nav.analytics"), icon: BarChart3 },
       { to: "/settings/organization", label: t("nav.settings"), icon: Settings },
